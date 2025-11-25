@@ -1,0 +1,926 @@
+{% extends "games/master.html" %}
+
+{% block title %}
+    Horror Trope Bingo
+{% endblock %}
+
+
+{% block content %}
+    {% if game_quote_tropes %}
+        <div class="container" data-bs-theme="dark">
+            <div class="row flex-nowrap">
+                <div id="A1" class="col">
+                    <div id="A1Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_quote_tropes.0.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#A1Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="A1Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_quote_tropes.0.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('A1Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="A2" class="col">
+                    <div id="A2Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_character_tropes.0.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#A2Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="A2Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_character_tropes.0.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('A2Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="A3" class="col">
+                    <div id="A3Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_action_tropes.0.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#A3Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="A3Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_action_tropes.0.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('A3Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="A4" class="col">
+                    <div id="A4Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_av_tropes.0.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#A4Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="A4Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_av_tropes.0.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('A4Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="A5" class="col">
+                    <div id="A5Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_location_tropes.0.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#A5Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="A5Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_location_tropes.0.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('A5Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row flex-nowrap">
+                <div id="B1" class="col">
+                    <div id="B1Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_quote_tropes.1.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#B1Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="B1Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_quote_tropes.1.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('B1Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="B2" class="col">
+                    <div id="B2Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_character_tropes.1.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#B2Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="B2Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_character_tropes.1.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('B2Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="B3" class="col">
+                    <div id="B3Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_action_tropes.1.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#B3Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="B3Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_action_tropes.1.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('B3Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="B4" class="col">
+                    <div id="B4Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_av_tropes.1.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#B4Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="B4Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_av_tropes.1.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('B4Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="B5" class="col">
+                    <div id="B5Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_location_tropes.1.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#B5Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="B5Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_location_tropes.1.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('B5Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row flex-nowrap">
+                <div id="C1" class="col">
+                    <div id="C1Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_quote_tropes.2.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#C1Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="C1Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_quote_tropes.2.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('C1Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="C2" class="col">
+                    <div id="C2Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_character_tropes.2.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#C2Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="C2Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_character_tropes.2.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('C2Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="C3" class="col">
+                    <div id="C3Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">MURDER!!!</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#C3Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="C3Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            Someone is murdered on screen
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('C3Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="C4" class="col">
+                    <div id="C4Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_av_tropes.2.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#C4Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="C4Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_av_tropes.2.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('C4Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="C5" class="col">
+                    <div id="C5Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_location_tropes.2.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#C5Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="C5Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_location_tropes.2.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('C5Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row flex-nowrap">
+                <div id="D1" class="col">
+                    <div id="D1Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_quote_tropes.3.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#D1Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="D1Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_quote_tropes.3.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('D1Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="D2" class="col">
+                    <div id="D2Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_character_tropes.3.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#D2Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="D2Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_character_tropes.3.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('D2Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="D3" class="col">
+                    <div id="D3Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_action_tropes.2.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#D3Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="D3Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_action_tropes.2.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('D3Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="D4" class="col">
+                    <div id="D4Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_av_tropes.3.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#D4Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="D4Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_av_tropes.3.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('D4Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="D5" class="col">
+                    <div id="D5Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_location_tropes.3.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#D5Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="D5Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_location_tropes.3.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('D5Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row flex-nowrap">
+                <div id="E1" class="col">
+                    <div id="E1Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_quote_tropes.4.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#E1Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="E1Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_quote_tropes.4.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('E1Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="E2" class="col">
+                    <div id="E2Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_character_tropes.4.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#E2Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="E2Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_character_tropes.4.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('E2Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="E3" class="col">
+                    <div id="E3Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_action_tropes.3.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#E3Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="E3Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_action_tropes.3.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('E3Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="E4" class="col">
+                    <div id="E4Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_av_tropes.4.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#E4Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="E4Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_av_tropes.4.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('E4Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="E5" class="col">
+                    <div id="E5Card" class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ game_location_tropes.4.display }}</h5>
+                            <!-- Button to Open the Modal -->
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#E5Modal">
+                                Details
+                            </button>
+                            <!-- The Modal -->
+                            <div class="modal" id="E5Modal">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <!-- Modal Header -->
+                                        <div class="modal-header">
+                                            <h4 class="modal-title">Explanation</h4>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+                                        <!-- Modal body -->
+                                        <div class="modal-body">
+                                            {{ game_location_tropes.4.explanation }}
+                                        </div>
+                                        <!-- Modal footer -->
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary" onclick="check(document.getElementById('E5Card'))">
+                                Check
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p>No tropes are available.</p>
+    {% endif %}
+
+{% endblock %}
